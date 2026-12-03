@@ -1,0 +1,47 @@
+name: ChatSample
+options:
+  bundleIdPrefix: dev.lethanhclub
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+
+packages:
+  ChatCore:
+    path: ChatCore
+
+targets:
+  ChatSample:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: ChatCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Chat Sample
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lethanhclub.ChatSample
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  ChatSample:
+    build:
+      targets:
+        ChatSample: all
+    run:
+      config: Debug
+      environmentVariables:
+        - variable: CHAT_SERVER_URL
+          value: http://localhost:8080
+          isEnabled: false

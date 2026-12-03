@@ -1,0 +1,17 @@
+included:
+  - App
+  - ChatCore/Sources
+  - ChatCore/Tests
+
+opt_in_rules:
+  - empty_count
+  - first_where
+  - sorted_first_last
+  - toggle_bool
+
+line_length:
+  warning: 130
+  error: 160
+
+identifier_name:
+  excluded: [id, lhs, rhs]
